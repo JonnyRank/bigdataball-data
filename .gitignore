@@ -38,3 +38,10 @@ docs/codebase/.codebase-scan.txt
 
 # One-off extraction scripts for CSVs (not part of the main ingestion pipeline)
 csv-extraction-scripts/
+
+# >>> shared
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+.venv/
+venv/
+data/
+# <<< shared

@@ -1,10 +1,9 @@
-# Set the default behavior, in case people don't have core.autocrlf set.
-# This will handle all files detected as "text" and normalize them.
-* text=auto
-
-# Explicitly declare text files you want to always be normalized and converted
-# to native line endings on checkout.
-*.py text
-*.md text
-*.json text
-*.code-workspace text
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+# Store text as LF and check it out as LF, whatever a machine's git settings are.
+* text=auto eol=lf
+# Never convert CSVs: DK and Stok files and test fixtures stay byte-exact, CRLF included.
+*.csv -text
+# Windows scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf

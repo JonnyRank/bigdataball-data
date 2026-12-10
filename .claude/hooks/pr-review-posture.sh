@@ -1,4 +1,5 @@
 #!/bin/bash
+# Managed by nba-dfs-devkit — edit there, then run sync.py
 # SessionStart hook (remote / Claude Code on the web only): inject the PR-review
 # posture rule as session context.
 #
