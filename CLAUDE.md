@@ -4,7 +4,11 @@
 An NBA DFS data pipeline. It downloads BigDataBall player box-score and DraftKings fantasy-log Excel files from Google Drive, loads them into a local SQLite database (`nba_fantasy_logs.db`), and exports per-player averages to SQL views and CSVs used by Excel-based DFS analysis. Windows Task Scheduler runs it daily on Jonny's PC; `nba-dfs-stats-lab` reads the DB read-only.
 
 ## Status
-- R-1 in progress (branch `chore/R-1-repo-standardization`): uv, Python 3.14, ruff + pytest CI, shared files from nba-dfs-devkit.
+- R-1 done.
+  - uv (`.venv`, `uv.lock`) and Python 3.14.
+  - ruff + pytest CI.
+  - Shared Claude config comes from nba-dfs-devkit; don't edit shared files here.
+  - Status lives in `plans/README.md`.
 - Status table: [plans/README.md](plans/README.md).
 
 ## Commands

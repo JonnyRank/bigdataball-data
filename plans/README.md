@@ -104,7 +104,7 @@ This file is the repo's only status table (R-1 §3.12). Specs live in `Dev\specs
 
 | Spec | Title | Status |
 |------|-------|--------|
-| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | IN PROGRESS |
+| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | DONE ✓ (PR #71) |
 
 ## Improve-skill plans: execution order & status
 
