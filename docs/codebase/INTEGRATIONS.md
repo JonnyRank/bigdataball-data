@@ -43,10 +43,15 @@ No `.env.example`/`.env.template` is committed (committing one is `plans/017-env
 ## CI / Automation
 
 - **GitHub Actions** (`.github/workflows/`):
-  - `test.yml` — installs deps + `pip install -e .`, runs `pytest -q` on push to `main` and on PRs (ubuntu, Python 3.13). No lint/format step yet — see plan 018 (TODO).
-  - `claude.yml`, `claude-auto-pr-review.yml` — Claude Code GitHub Action workflows (tooling, not pipeline).
-- The daily pipeline is triggered by **Windows Task Scheduler** on the maintainer's machine (runs `daily_fantasy_log_upload.py`). This is host-side configuration, not committed to the repo — the scheduled task relies on a pre-existing valid `token.json` so the OAuth step doesn't block.
-- **Claude Code on the web** auto-bootstraps a project-local `.venv` (installing `requirements.txt` + `requirements-dev.txt`) via the `SessionStart` hook in `.claude/hooks/session-start.sh`, registered in `.claude/settings.json`. It is remote-only (guards on `CLAUDE_CODE_REMOTE`), so local sessions are untouched. Network access stays at the default **Trusted** level (PyPI is allowlisted); no environment variables or secrets are required to run the test suite, which stubs the Google/SMTP integrations. `.claude/settings.json` also pre-allowlists the claude-code-remote MCP tools `send_later`, `delete_trigger`, and `unsubscribe_pr_activity` (both server-name spellings), so web sessions that monitor PRs can schedule/clean up self check-ins and stop watching merged PRs without permission prompts.
+  - `ci.yml` — `uv sync --locked`, shared-file check, `ruff check`, `pytest -q` on push to `main` and on PRs (ubuntu, Python 3.13 + 3.14).
+  - `claude-auto-pr-once.yml` — the Claude reviewer (review on PR open, `@claude full review`, replies to other `@claude` comments). Both workflows are shared files from `nba-dfs-devkit`.
+- The daily pipeline is triggered by **Windows Task Scheduler** on the maintainer's machine. Task `BigDataBall Daily Pipeline`, action:
+  - Program/script: `C:\Users\jrank\Dev\bigdataball-data\.venv\Scripts\python.exe` (was `venv\Scripts\python.exe` before R-1)
+  - Add arguments: `-m bigdataball.daily_fantasy_log_upload`
+  - Start in: `C:\Users\jrank\Dev\bigdataball-data`
+
+  This is host-side configuration, not committed to the repo. The task relies on a pre-existing valid `token.json` so the OAuth step doesn't block. After a dependency change, run `uv sync` in the repo so the task's `.venv` picks it up.
+- **Claude Code on the web** auto-bootstraps a project-local `.venv` (current uv, then `uv sync`) via the shared `SessionStart` hook in `.claude/hooks/session-start.sh`, registered in `.claude/settings.json`. It is remote-only (guards on `CLAUDE_CODE_REMOTE`), so local sessions are untouched. Network access stays at the default **Trusted** level (PyPI is allowlisted); no environment variables or secrets are required to run the test suite, which stubs the Google/SMTP integrations. `.claude/settings.json` also pre-allowlists the claude-code-remote MCP tools `send_later`, `delete_trigger`, and `unsubscribe_pr_activity` (both server-name spellings), so web sessions that monitor PRs can schedule/clean up self check-ins and stop watching merged PRs without permission prompts.
 
 ## Monitoring / Logging
 
@@ -61,4 +66,4 @@ No `.env.example`/`.env.template` is committed (committing one is `plans/017-env
 - `dk_matching.py:10-95` (DKEntries.csv path + header detect + fuzzy match)
 - `daily_fantasy_log_upload.py:355-395` (email + todo_mappings.txt)
 - `.gitignore:4-6` (credentials/.env ignored)
-- `.github/workflows/test.yml`
+- `.github/workflows/ci.yml`, `.github/workflows/claude-auto-pr-once.yml`

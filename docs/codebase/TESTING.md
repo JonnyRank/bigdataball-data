@@ -2,18 +2,19 @@
 
 ## Framework & How to Run
 
-- **pytest** (`>=7.4`, `requirements-dev.txt` — separate from runtime deps).
-- Config: `pytest.ini` → `pythonpath = src` (so modules import under the `bigdataball` package), `testpaths = tests`.
-- Verified current state: **`python -m pytest -q` → 68 passed** (re-run 2026-07-25 on `443ac89`).
+- **pytest** 9.1.1 (`[dependency-groups] dev` in `pyproject.toml`, installed by `uv sync`).
+- Config: `[tool.pytest.ini_options]` in `pyproject.toml` → `pythonpath = ["src"]` (so modules import under the `bigdataball` package), `testpaths = tests`.
+- Verified current state: **`uv run pytest -q` → 74 passed** (2026-12-10, R-1 branch, Python 3.14; 68 pipeline tests + 6 in `test_check_shared.py`).
 
 ```bash
-pip install -r requirements-dev.txt
-python -m pytest -q                                       # full suite (68 tests)
-python -m pytest -q tests/test_check_ingest_duplicates.py # one file
-python -m pytest -q -k dedup                              # by keyword
+uv sync
+uv run pytest -q                                          # full suite
+uv run pytest -q tests/test_check_ingest_duplicates.py    # one file
+uv run pytest -q -k dedup                                 # by keyword
 ```
 
-- **CI:** `.github/workflows/test.yml` runs `python -m pytest -q` on every push to `main` and every PR (ubuntu-latest, Python 3.13, after `pip install -e .`).
+- **CI:** `.github/workflows/ci.yml` runs `uv sync --locked`, `.claude/check_shared.py`, `uv run ruff check .` and `uv run pytest -q` on every push to `main` and every PR (ubuntu-latest, Python 3.13 and 3.14).
+- `tests/test_check_shared.py` (R-1) checks that `.claude/check_shared.py` passes on the repo as synced and fails on a hand edit.
 
 ## Organization
 
@@ -71,10 +72,10 @@ Eleven modules, **68 tests** total (counts verified 2026-07-25).
 
 ## Evidence
 
-- `pytest.ini:1-3`
+- `pyproject.toml` `[tool.pytest.ini_options]`
 - `tests/conftest.py:7-29` (dep list + service stubs), `:32-80` (`fantasy_upload`), `:83-103` (`player_upload`, dispose-on-teardown)
 - `tests/helpers.py` (synthetic `.xlsx` writers, incl. `write_fantasy_xlsx`)
 - `tests/test_*.py` — eleven modules (per-file counts above)
 - `tests/test_check_ingest_duplicates.py` (10 tests, `dedup_tool` fixture)
-- `.github/workflows/test.yml:29-30`
+- `.github/workflows/ci.yml`
 - Local run: `python -m pytest -q` → `68 passed` (2026-07-25 on `443ac89`)

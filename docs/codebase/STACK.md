@@ -2,17 +2,17 @@
 
 ## Language & Runtime
 
-- **Language:** Python. Local development uses **3.13.3** (the git-ignored `venv/`); CI pins **3.13** (`.github/workflows/test.yml:21`). `pyproject.toml` declares `requires-python = ">=3.11"`, so 3.11 is the enforced floor — code must remain compatible across 3.11–3.13.
-- **Platform:** Primary development/runtime environment is Windows 11 (paths like `G:\My Drive\...` are hardcoded; see `config.py:7`). CI runs on `ubuntu-latest` (`.github/workflows/test.yml:13`).
+- **Language:** Python. `.python-version` pins **3.14** (local `.venv`, created by `uv sync`); `pyproject.toml` declares `requires-python = ">=3.13"`. CI tests **3.13 and 3.14** (`.github/workflows/ci.yml`); 3.13 is the documented cloud fallback.
+- **Platform:** Primary development/runtime environment is Windows 11 (paths like `G:\My Drive\...` are hardcoded; see `config.py:7`). CI runs on `ubuntu-latest` (`.github/workflows/ci.yml`).
 - **Project type:** Installable `bigdataball` package (src layout, `src/bigdataball/`) of standalone scripts. No web service, no app, not published to PyPI. Every module is importable from the package and runnable via `python -m bigdataball.<module>` (each has an `if __name__ == "__main__"` guard).
 
 ## Dependency Management
 
-- Runtime deps: `requirements.txt` (fully pinned, `==`).
-- Dev/test deps: `requirements-dev.txt` (`pytest>=7.4` only).
-- Package declared via `pyproject.toml` (setuptools src-layout manifest; declares `requires-python = ">=3.11"` but no runtime deps — those stay in `requirements.txt`). No `setup.py`, `setup.cfg`, `Pipfile`, or `poetry.lock`.
+- **uv** (R-1). Runtime deps are `[project] dependencies` in `pyproject.toml`, fully pinned (`==`; the former `requirements.txt` pip freeze, same pins). Dev deps are `[dependency-groups] dev` (pytest 9.1.1, ruff 0.15.18). `uv.lock` is committed; CI and the reviewer run `uv sync --locked`.
+- `uv sync` installs into `.venv\`. If something needs a requirements file, generate it with `uv export`.
+- Build backend: setuptools (src layout). No `setup.py`, `setup.cfg`, `Pipfile`, or `poetry.lock`.
 
-## Runtime Dependencies (`requirements.txt`)
+## Runtime Dependencies (`pyproject.toml`)
 
 Fully pinned. Key direct dependencies (the rest are transitive):
 
@@ -34,22 +34,19 @@ Standard-library modules used directly: `sqlite3` (raw access in `check_ingest_d
 
 ## Dev / Test Tooling
 
-- **pytest** (`>=7.4`, `requirements-dev.txt`) — only declared dev tool.
-- `pytest.ini` sets `pythonpath = src` and `testpaths = tests`.
+- **pytest** 9.1.1 and **ruff** 0.15.18 (`[dependency-groups] dev`, installed by default with `uv sync`).
+- `[tool.pytest.ini_options]` in `pyproject.toml` sets `pythonpath = ["src"]` and `testpaths = ["tests"]`.
 
 ## Linting / Formatting
 
-- **Ruff** is used for linting and formatting via the **VS Code Ruff extension** (editor-side, not a committed config). The repo's `pyproject.toml` is a setuptools packaging manifest only — it has no `[tool.ruff]` section (and there is no `ruff.toml`), so Ruff runs with its default ruleset and formatter. CI does **not** run Ruff — it's a local-editor convention only. The consistent double-quoting and Black-compatible layout in the code reflect the Ruff formatter defaults.
-- Committing a Ruff config and adding a CI lint/format gate is planned but **not yet done** (`plans/018-ci-lint-format-gate.md`, TODO); a follow-on pre-commit hook is plan 021 (TODO, blocked on 018).
+- **ruff 0.15.18**, configured in `pyproject.toml` `[tool.ruff]` (identical in all three NBA repos, R-1 §3.6): target `py313`, `extend-exclude = [".claude", "deprecated"]`, ruff's default rules plus `I` (import sorting). CI runs `uv run ruff check .`. Anything ruff can't auto-fix gets `# noqa: <code>`.
+- The R-1 auto-fix commit is listed in `.git-blame-ignore-revs`.
+- No format gate (`ruff format --check`) and no local pre-commit hook (R-1 §4); plan 018 is done via R-1 and 021 is closed.
 
 ## Evidence
 
-- `requirements.txt` (full pinned dependency list)
-- `requirements-dev.txt` (`pytest>=7.4`)
-- `pytest.ini` (pythonpath/testpaths)
-- `.github/workflows/test.yml:13,21,23-30` (ubuntu-latest, Python 3.13, `pip install -e .` + pytest)
+- `pyproject.toml` (`[project] dependencies`, `[dependency-groups] dev`, `[tool.pytest.ini_options]`, `[tool.ruff]`), `uv.lock`, `.python-version`
+- `.github/workflows/ci.yml` (ubuntu-latest, Python 3.13 + 3.14, `uv sync --locked`, shared-file check, ruff, pytest)
 - `config.py:7` (hardcoded Windows `G:` path)
 - `check_ingest_duplicates.py:72-76` (stdlib `sqlite3`/`argparse` imports)
 - `email_notifier.py:1-2` (`smtplib`, `email.message`)
-- `pyproject.toml` (setuptools src-layout manifest; `requires-python = ">=3.11"`; no `[tool.ruff]` or runtime deps declared)
-- Python 3.13.3 (local `venv/`), Ruff-via-VS-Code-extension: confirmed by maintainer (2026-06-17)

@@ -14,6 +14,7 @@
 
 ## Status
 
+- **Closed 2026-12-10 by R-1 (repo standardization)**: DONE via R-1 — pinned ruff 0.15.18, `[tool.ruff]` in `pyproject.toml`, `uv run ruff check .` in the shared `ci.yml`. R-1 adopted lint only, not the `ruff format --check` gate.
 - **Priority**: P3
 - **Effort**: S–M (M only if the linter surfaces many pre-existing violations)
 - **Risk**: LOW

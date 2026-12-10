@@ -14,6 +14,7 @@
 
 ## Status
 
+- **Closed 2026-12-10 by R-1 (repo standardization)**: REJECTED — the cloud half is absorbed (the shared session-start hook runs `uv sync`, which installs ruff); the local pre-commit half is out of scope per R-1 §4 (CI enforces ruff).
 - **Priority**: P3
 - **Effort**: S–M
 - **Risk**: LOW
