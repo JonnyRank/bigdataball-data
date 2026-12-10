@@ -32,7 +32,7 @@ import sys
 from datetime import datetime
 
 import pandas as pd
-from sqlalchemy import create_engine, text, Integer
+from sqlalchemy import Integer, create_engine, text
 from sqlalchemy.exc import IntegrityError
 
 from . import paths

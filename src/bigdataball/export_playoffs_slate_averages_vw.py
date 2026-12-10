@@ -5,12 +5,12 @@
 # 3. Dynamically CREATE A SQL VIEW (vw_daily_slate) restricted to these players
 # 4. This View can then be queried by Excel or other tools directly
 
+import os
+
 import pandas as pd
 from sqlalchemy import create_engine, text
-import os
-from . import dk_matching
-from . import paths
-from . import seasons
+
+from . import dk_matching, paths, seasons
 
 # from datetime import datetime
 

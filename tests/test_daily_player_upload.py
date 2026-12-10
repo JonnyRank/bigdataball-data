@@ -2,7 +2,7 @@ import os
 
 import pandas as pd
 
-from tests.helpers import write_player_xlsx, make_rows, count_rows
+from tests.helpers import count_rows, make_rows, write_player_xlsx
 
 
 def test_single_file_loads_logs_and_learns_players(player_upload):

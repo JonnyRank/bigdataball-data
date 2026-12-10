@@ -1,7 +1,7 @@
-import sqlite3
 import os
-from . import mappings
-from . import paths
+import sqlite3
+
+from . import mappings, paths
 
 # --- Configuration ---
 BASE_DATA_PATH = paths.resolve_base_data_path()
