@@ -8,13 +8,13 @@
 # 6. Query the database for stats specific to the identified players
 # 7. Export the results to a timestamped CSV in the 'csv_exports' folder
 
-import pandas as pd
-from sqlalchemy import create_engine
 import os
 from datetime import datetime
-from . import dk_matching
-from . import paths
-from . import seasons
+
+import pandas as pd
+from sqlalchemy import create_engine
+
+from . import dk_matching, paths, seasons
 
 
 def run_slate_averages_smart_export():

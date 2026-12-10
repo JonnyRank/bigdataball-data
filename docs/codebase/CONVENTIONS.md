@@ -20,7 +20,7 @@ These are observed from the code, not enforced by any linter (none is configured
 ## Imports
 
 - Stdlib, then third-party, then local — generally but not strictly grouped.
-- Local modules imported **package-relative** (`from . import config`, `from . import mappings`, `from .auth_manager import ...`) inside the `src/bigdataball/` package — this is why `pytest.ini` sets `pythonpath = src`. This is the result of the plan 009 src-layout refactor (DONE); the module-reference names at call sites are unchanged, only the import lines.
+- Local modules imported **package-relative** (`from . import config`, `from . import mappings`, `from .auth_manager import ...`) inside the `src/bigdataball/` package — this is why `[tool.pytest.ini_options]` sets `pythonpath = ["src"]`. This is the result of the plan 009 src-layout refactor (DONE); the module-reference names at call sites are unchanged, only the import lines.
 - `src/bigdataball/__init__.py` marks the package; `tests/__init__.py` exists so `from tests.helpers import ...` works.
 
 ## Path Resolution (the central cross-cutting convention)
@@ -70,5 +70,5 @@ The export scripts interpolate these via `{seasons.slate_seasons_sql()}` / `{sea
 - `dk_matching.py:10-95`, `export_slate_averages_vw.py:27-64`
 - `run_db_patch.py:28-49,61-67`
 - `tests/conftest.py:32-80,83-103` (the two env-seam fixtures)
-- `pytest.ini:2`
+- `pyproject.toml` `[tool.pytest.ini_options]`
 - `mappings.py:1-17`, `seasons.py`

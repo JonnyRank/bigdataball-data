@@ -38,3 +38,13 @@ docs/codebase/.codebase-scan.txt
 
 # One-off extraction scripts for CSVs (not part of the main ingestion pipeline)
 csv-extraction-scripts/
+
+# Local fallback data dir (paths.py); the shared block's data/ only matches it on case-insensitive filesystems
+Data/
+
+# >>> shared
+# Managed by nba-dfs-devkit — edit there, then run sync.py
+.venv/
+venv/
+data/
+# <<< shared

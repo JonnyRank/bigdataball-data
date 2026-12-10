@@ -15,8 +15,7 @@ import sys
 
 from sqlalchemy import create_engine
 
-from . import absence_ingestion
-from . import paths
+from . import absence_ingestion, paths
 
 EPILOG = """\
 Note: BigDataBall player-feed files are cumulative for the whole season, so

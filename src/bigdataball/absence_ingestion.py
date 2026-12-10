@@ -8,6 +8,7 @@
 # tests) inject their own `engine` so it can be reused across contexts.
 import pandas as pd
 from sqlalchemy import text
+
 from . import mappings
 
 ABSENCES_TABLE_NAME = "player_absences"

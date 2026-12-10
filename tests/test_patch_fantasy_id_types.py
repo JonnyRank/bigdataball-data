@@ -11,11 +11,9 @@ column) cannot provide.
 """
 import glob
 import importlib
-import os
 import sqlite3
 import sys
 
-import pandas as pd
 import pytest
 
 

@@ -98,7 +98,15 @@ plan fully before starting, honor its STOP conditions, and update your row when 
 These plans were produced by a senior-advisor pass that is **read-only on source code**.
 Each plan is self-contained — an executor needs only the plan file and the repo.
 
-## Execution order & status
+## Specs
+
+This file is the repo's only status table (R-1 §3.12). Specs live in `Dev\specs`; the Project roadmap indexes them across repos.
+
+| Spec | Title | Status |
+|------|-------|--------|
+| R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | IN PROGRESS |
+
+## Improve-skill plans: execution order & status
 
 | Plan | Title | Priority | Effort | Depends on | Status | Issue |
 |------|-------|----------|--------|------------|--------|-------|
@@ -119,10 +127,10 @@ Each plan is self-contained — an executor needs only the plan file and the rep
 | 015  | Give the notification email a network timeout | P2 | S | none | TODO (deep audit 2026-07-24 @ `aef8efa`; reconciled 2026-07-24 @ `ba82f6a` — no drift, finding re-verified) | [#55](https://github.com/JonnyRank/bigdataball-data/issues/55) |
 | 016  | Download Drive files atomically (temp + rename) | P2 | S | none | TODO (deep audit 2026-07-24 @ `aef8efa`; reconciled 2026-07-24 @ `ba82f6a` — no drift, finding re-verified) | [#56](https://github.com/JonnyRank/bigdataball-data/issues/56) |
 | 017  | Commit a `.env.example` template | P3 | S | none | TODO (deep audit 2026-07-24 @ `aef8efa`; reconciled 2026-07-24 @ `ba82f6a` — no drift, finding re-verified) | [#57](https://github.com/JonnyRank/bigdataball-data/issues/57) |
-| 018  | Add a Ruff lint/format gate to CI | P3 | S | none | TODO (deep audit 2026-07-24 @ `aef8efa`; reconciled 2026-07-24 @ `ba82f6a` — no drift, finding re-verified) | [#58](https://github.com/JonnyRank/bigdataball-data/issues/58) |
+| 018  | Add a Ruff lint/format gate to CI | P3 | S | none | DONE via R-1 (2026-12-10: pinned ruff 0.15.18 + `[tool.ruff]` in `pyproject.toml`, `uv run ruff check .` in `ci.yml`; the format gate was not adopted — R-1 lints only) | [#58](https://github.com/JonnyRank/bigdataball-data/issues/58) |
 | 019  | Add tests for the export view-builder scripts | P2 | M | none | TODO (deep audit 2026-07-24 @ `aef8efa`; reconciled 2026-07-24 @ `ba82f6a` — no drift, finding re-verified) | [#59](https://github.com/JonnyRank/bigdataball-data/issues/59) |
 | 020  | Split the pipeline orchestrator out of `daily_fantasy_log_upload.py` | P2 | M | none | TODO (user-requested `plan` 2026-07-24 @ `8c8bfc4`; reconciled 2026-07-24 @ `ba82f6a` — no drift; **issue link recovered**, was shown as "—") | [#62](https://github.com/JonnyRank/bigdataball-data/issues/62) |
-| 021  | pre-commit Ruff hook + cloud session auto-enroll | P3 | S–M | **018** | TODO (user-requested `plan` 2026-07-24 @ `91fa6a0`; reconciled 2026-07-24 @ `ba82f6a` — no drift; blocked until 018 lands) | [#64](https://github.com/JonnyRank/bigdataball-data/issues/64) |
+| 021  | pre-commit Ruff hook + cloud session auto-enroll | P3 | S–M | **018** | REJECTED (R-1, 2026-12-10: cloud half absorbed — cloud sessions get ruff from the shared session-start hook's `uv sync`; local pre-commit half out of scope per R-1 §4, CI enforces ruff) | [#64](https://github.com/JonnyRank/bigdataball-data/issues/64) |
 | 022  | Close the SQLite connection on every exit path in `run_db_patch.py` | P3 | S | none | TODO (reconcile 2026-07-24 @ `ba82f6a` — written for pre-existing issue #53, which had no plan) | [#53](https://github.com/JonnyRank/bigdataball-data/issues/53) |
 
 Status values: TODO | IN PROGRESS | DONE | BLOCKED (one-line reason) | REJECTED (one-line rationale)

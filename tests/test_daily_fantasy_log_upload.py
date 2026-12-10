@@ -3,7 +3,7 @@ import os
 import pandas as pd
 import pytest
 
-from tests.helpers import write_fantasy_xlsx, make_fantasy_rows, count_rows
+from tests.helpers import count_rows, make_fantasy_rows, write_fantasy_xlsx
 
 
 @pytest.fixture(autouse=True)

@@ -1,7 +1,8 @@
 import os
 
-from . import mappings
 from thefuzz import process
+
+from . import mappings
 
 DK_FILENAME = "DKEntries.csv"
 MATCH_THRESHOLD = 90

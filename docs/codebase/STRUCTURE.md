@@ -33,10 +33,10 @@ bigdataball-data/
 │   ├── create_log_indexes.py           # one-off: backfill UNIQUE (PLAYER_ID, DATE) indexes on log tables
 │   ├── run_db_patch.py                 # one-time retroactive player-name fix
 │   └── verify_db_patch.py              # verify the name patch
-├── pyproject.toml                  # packaging manifest (setuptools, src layout)
-├── requirements.txt / requirements-dev.txt
-├── pytest.ini                      # pythonpath = src
-├── CLAUDE.md                       # primary project guidance
+├── pyproject.toml                  # deps (pinned), dev group, pytest + ruff config
+├── uv.lock / .python-version       # uv lockfile; Python 3.14
+├── .shared-manifest.json           # shared files from nba-dfs-devkit (path → sha256)
+├── CLAUDE.md                       # primary project guidance (imports .claude/WORKFLOW.md)
 ├── tests/                          # pytest suite
 │   ├── __init__.py
 │   ├── conftest.py                 # `player_upload` + `fantasy_upload` fixtures (env-seam fresh import)
@@ -46,8 +46,8 @@ bigdataball-data/
 ├── docs/codebase/                  # (this documentation)
 ├── *.sql                           # standalone/manual SQL (git-ignored via *.sql)
 ├── Data/                           # local fallback data dir (DB + archive folders)
-├── .github/                        # CI workflows, Copilot instructions, agents/skills
-└── .claude/                        # skills + ephemeral worktrees (git-ignored)
+├── .github/                        # ci.yml, claude-auto-pr-once.yml, PR template (shared)
+└── .claude/                        # shared settings, hooks, skills, WORKFLOW.md, check_shared.py; worktrees (git-ignored)
 ```
 
 ## Entry Points

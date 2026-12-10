@@ -6,13 +6,13 @@
 # 4. Load into 'player_logs' table
 # 5. Update 'dim_players' if new players are found
 # 6. Archive processed files and run summary generation
-import pandas as pd
-from sqlalchemy import create_engine, text
 import glob
 import os
-from . import absence_ingestion
-from . import mappings
-from . import paths
+
+import pandas as pd
+from sqlalchemy import create_engine, text
+
+from . import absence_ingestion, mappings, paths
 
 # --- 1. Configuration ---
 BASE_DATA_PATH = paths.resolve_base_data_path()
