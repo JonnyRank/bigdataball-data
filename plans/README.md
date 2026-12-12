@@ -106,6 +106,7 @@ This file is the repo's only status table (R-1 §3.12). Specs live in `Dev\specs
 |------|-------|--------|
 | R-1 | Repo standardization (uv, Python 3.14, ruff, CI, nba-dfs-devkit) | DONE ✓ (PR #71) |
 | R-2 | devkit follow-ups (worktree local settings, hook-mode check, TZ comment, manifest errors, full-review concurrency, jship from Dev) | DONE ✓ (PR #73) |
+| R-3 | merge without prompts, status in the PR, /jspec | DONE ✓ (PR #75) |
 
 ## Improve-skill plans: execution order & status
 
